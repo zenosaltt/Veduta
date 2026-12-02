@@ -8,6 +8,7 @@
 - **destination**: where the built app will run (e.g. your Mac)
 - **code signing**: a procedure that adds information to the built code which allows to tell who created the software and whether it changed
 - **subagent**: another agent which performs some additional tasks along with the one with which the user iteracts, useful for routines like log reading and test runs
-- **scheme**
-- **main actor**
-- **nonisolated**
+- **scheme**: while a target is _what_ Xcode builds, a scheme tells _how_ it is built, through proper settings and configurations. Useful when you want to tell Xcode what to do when doing different things during development: running, testing, build
+- **actor**: type designed to safely manage mutable state in concurrent code
+- **main actor**: a Swift rule that that assigns code to the main thread
+- **nonisolated**: keyword that, when attached to a function, allows to call that function from outside its encapsulation environment by other actors
