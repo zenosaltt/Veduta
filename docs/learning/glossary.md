@@ -5,3 +5,9 @@
 - **package**: these are shown as files in Finder, but they are actually a directory containing something (Veduta.app is a package too, even though it looks like a file in the UI)
 - **target**: what Xcode builds (up to now: Veduta, VedutaTests and UI Tests)
 - **layered build settings**: a way of specifying settings so that default values can be overwritten by other components. This approach is used in configuration files managed by Xcode (e.g. `project.xcproj`)
+- **destination**: where the built app will run (e.g. your Mac)
+- **code signing**: a procedure that adds information to the built code which allows to tell who created the software and whether it changed
+- **subagent**: another agent which performs some additional tasks along with the one with which the user iteracts, useful for routines like log reading and test runs
+- **scheme**
+- **main actor**
+- **nonisolated**

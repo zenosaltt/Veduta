@@ -25,6 +25,8 @@ get working code.
 - Any other technical term gets one plain sentence of explanation on first use.
 - When a new term matters, suggest adding it to the glossary, but let Zeno
   write the entry in his own words.
+- Keep a running list of new terms during the session. Before the
+  end-of-phase commit, show the list so Zeno can pick which ones to add.
 
 ## Explaining in layers
 

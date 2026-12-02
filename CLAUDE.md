@@ -32,8 +32,11 @@ Zeno writes most of the code to learn Swift, image processing and GitHub workflo
 
 ## Commands
 
-- Build: TODO (added in F0.3)
-- Test: TODO (added in F0.3)
+- Build: `xcodebuild -project Veduta.xcodeproj -scheme Veduta -destination 'platform=macOS' build`
+- Test: `xcodebuild -project Veduta.xcodeproj -scheme Veduta -destination 'platform=macOS' test -only-testing:VedutaTests`
+- All tests, including slow UI tests: same command without `-only-testing`.
+- Run builds and tests through the `build-runner` subagent.
+- The project file is `Veduta.xcodeproj/project.xcproj` (Xcode 27 format). It is correct: never rename it to `project.pbxproj`.
 
 ## References
 
