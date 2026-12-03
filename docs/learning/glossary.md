@@ -16,3 +16,5 @@
 - **workflow (GitHub)**: github feature which allows to describe things to do automatically when something happens in the online repository
 - **action**: ready-to-use building block of workflows, specific subtasks in the whole pipeline already written by someone else (uses: action/...)
 - **job**: smaller step of a workflow
+- **hook**: small script that Claude launches when something happens. It cannot be forgotten. CLAUDE.md are basically suggestions, hooks are stricter rules
+- **skills**: specified in the SKILL.md file, they allow to create / commands that trigger a desired behavior of the agent
