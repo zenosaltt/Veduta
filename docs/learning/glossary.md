@@ -19,3 +19,4 @@
 - **hook**: small script that Claude launches when something happens. It cannot be forgotten. CLAUDE.md are basically suggestions, hooks are stricter rules
 - **skills**: specified in the SKILL.md file, they allow to create / commands that trigger a desired behavior of the agent
 - **lint vs format**: the former usually refers to report formatting issues, whereas the latter edits the code to format it
+- **milestone**: a collection of issues, useful to track progress of related improvements
