@@ -6,16 +6,45 @@
 //
 
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct ContentView: View {
+    @State private var model = ViewerModel()
+    @State private var isImporterShown = false
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        Group {
+            if let image = model.image {
+                Image(decorative: image, scale: 1)
+                    .resizable()
+                    .scaledToFit()
+            } else if let errorMessage = model.errorMessage {
+                Text(errorMessage)
+                    .foregroundStyle(.red)
+            } else {
+                Text("Open a photo with ⌘O")
+                    .foregroundStyle(.secondary)
+            }
         }
-        .padding()
+        .frame(minWidth: 600, minHeight: 400)
+        .toolbar {
+            Button("Open", systemImage: "folder") {
+                isImporterShown = true
+            }
+            .keyboardShortcut("o")
+        }
+        .fileImporter(isPresented: $isImporterShown, allowedContentTypes: [.jpeg, .heic]) { result in
+            switch result {
+            case .success(let url):
+                let hasAccess = url.startAccessingSecurityScopedResource()
+                defer {
+                    if hasAccess { url.stopAccessingSecurityScopedResource() }
+                }
+                model.open(url: url)
+            case .failure(let error):
+                model.errorMessage = error.localizedDescription
+            }
+        }
     }
 }
 
