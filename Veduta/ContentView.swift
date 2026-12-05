@@ -36,11 +36,13 @@ struct ContentView: View {
         .fileImporter(isPresented: $isImporterShown, allowedContentTypes: [.jpeg, .heic]) { result in
             switch result {
             case .success(let url):
-                let hasAccess = url.startAccessingSecurityScopedResource()
-                defer {
-                    if hasAccess { url.stopAccessingSecurityScopedResource() }
+                Task {
+                    let hasAccess = url.startAccessingSecurityScopedResource()
+                    defer {
+                        if hasAccess { url.stopAccessingSecurityScopedResource() }
+                    }
+                    await model.open(url: url)
                 }
-                model.open(url: url)
             case .failure(let error):
                 model.errorMessage = error.localizedDescription
             }
