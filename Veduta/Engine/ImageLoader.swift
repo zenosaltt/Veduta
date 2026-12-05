@@ -7,7 +7,7 @@ enum ImageLoaderError: Error {
     case invalidImage
 }
 
-func loadImage(from url: URL) throws -> CGImage {
+@concurrent nonisolated func loadImage(from url: URL) async throws -> CGImage {
     // 1. open the file
     guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else {
         throw ImageLoaderError.cannotOpen

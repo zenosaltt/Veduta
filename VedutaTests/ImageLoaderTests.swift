@@ -5,10 +5,10 @@ import Testing
 
 @MainActor
 struct ImageLoaderTests {
-    @Test func missingFileThrows() {
+    @Test func missingFileThrows() async {
         let url = URL(filePath: "/does/not/exist.jpg")
-        #expect(throws: ImageLoaderError.self) {
-            try loadImage(from: url)
+        await #expect(throws: ImageLoaderError.self) {
+            try await loadImage(from: url)
         }
     }
 }
