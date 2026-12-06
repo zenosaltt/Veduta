@@ -33,7 +33,7 @@ struct ContentView: View {
             }
             .keyboardShortcut("o")
         }
-        .fileImporter(isPresented: $isImporterShown, allowedContentTypes: [.jpeg, .heic]) { result in
+        .fileImporter(isPresented: $isImporterShown, allowedContentTypes: [.jpeg, .heic, .rawImage]) { result in
             switch result {
             case .success(let url):
                 Task {
