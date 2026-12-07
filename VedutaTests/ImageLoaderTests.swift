@@ -2,6 +2,7 @@
 import Foundation
 import Testing
 import CoreGraphics
+import CoreImage
 @testable import Veduta
 
 private final class BundleToken {}
@@ -24,7 +25,7 @@ struct ImageLoaderTests {
         let image = try await loadImage(from: url)
 
         // 3. check its size
-        #expect(image.width == 96)
-        #expect(image.height == 64)
+        #expect(image.extent.width == 96)
+        #expect(image.extent.height == 64)
     }
 }

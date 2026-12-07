@@ -13,17 +13,23 @@ struct ContentView: View {
     @State private var isImporterShown = false
 
     var body: some View {
-        Group {
-            if let image = model.image {
-                Image(decorative: image, scale: 1)
-                    .resizable()
-                    .scaledToFit()
-            } else if let errorMessage = model.errorMessage {
-                Text(errorMessage)
-                    .foregroundStyle(.red)
-            } else {
-                Text("Open a photo with ⌘O")
-                    .foregroundStyle(.secondary)
+        VStack {
+            Group {
+                if let image = model.image {
+                    Image(decorative: image, scale: 1)
+                        .resizable()
+                        .scaledToFit()
+                } else if let errorMessage = model.errorMessage {
+                    Text(errorMessage)
+                        .foregroundStyle(.red)
+                } else {
+                    Text("Open a photo with ⌘O")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            VStack {
+                Text("Exposure")
+                Slider(value: $model.parameters.exposure, in: -3...3)
             }
         }
         .frame(minWidth: 600, minHeight: 400)

@@ -11,7 +11,7 @@ enum ImageLoaderError: Error {
 }
 
 
-@concurrent nonisolated func loadImage(from url: URL) async throws -> CGImage {
+@concurrent nonisolated func loadImage(from url: URL) async throws -> CIImage {
     let contentType = try? url.resourceValues(forKeys: [.contentTypeKey]).contentType
     if let contentType, contentType.conforms(to: .rawImage) {
         return try loadRAW(from: url, type: contentType)
@@ -20,23 +20,18 @@ enum ImageLoaderError: Error {
 }
 
 
-private nonisolated func loadRAW(from url: URL, type: UTType) throws -> CGImage {
+private nonisolated func loadRAW(from url: URL, type: UTType) throws -> CIImage {
     // Read the bytes ourselves, while we still have access to the file
     let data = try Data(contentsOf: url)
     guard let rawFilter = CIRAWFilter(imageData: data, identifierHint: type.identifier),
           let ciImage = rawFilter.outputImage else {
         throw ImageLoaderError.invalidImage
     }
-    // Render the recipe into real pixels
-    let context = CIContext()
-    guard let picture = context.createCGImage(ciImage, from: ciImage.extent) else {
-        throw ImageLoaderError.invalidImage
-    }
-    return picture
+    return ciImage
 }
 
 
-private nonisolated func loadWithImageIO(from url: URL) throws -> CGImage {
+private nonisolated func loadWithImageIO(from url: URL) throws -> CIImage {
     // 1. open the file
     guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else {
         throw ImageLoaderError.cannotOpen
@@ -47,5 +42,5 @@ private nonisolated func loadWithImageIO(from url: URL) throws -> CGImage {
         throw ImageLoaderError.invalidImage
     }
     // 3. return the picture
-    return picture
+    return CIImage(cgImage: picture)
 }
