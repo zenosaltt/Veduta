@@ -11,6 +11,7 @@ import UniformTypeIdentifiers
 struct ContentView: View {
     @State private var model = ViewerModel()
     @State private var isImporterShown = false
+    @Environment(\.displayScale) private var displayScale
 
     var body: some View {
         VStack {
@@ -26,6 +27,12 @@ struct ContentView: View {
                     Text("Open a photo with ⌘O")
                         .foregroundStyle(.secondary)
                 }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .onGeometryChange(for: CGSize.self) { proxy in
+                proxy.size
+            } action: { newSize in
+                model.viewSize = CGSize(width: newSize.width * displayScale, height: newSize.height * displayScale)
             }
             VStack {
                 Text("Exposure")
