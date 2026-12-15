@@ -15,9 +15,14 @@ nonisolated func makeCGImage(from image: CIImage) -> CGImage? {
 
 
 nonisolated func applyEdits(to image: CIImage, with parameters: EditParameters) -> CIImage {
-    let filter = CIFilter.exposureAdjust()
-    filter.inputImage = image
-    filter.ev = Float(parameters.exposure)
-    // Return the original image if something goes wrong (value is nil)
-    return filter.outputImage ?? image
+    let exposure = CIFilter.exposureAdjust()
+    exposure.inputImage = image
+    exposure.ev = Float(parameters.exposure)
+    let exposed = exposure.outputImage ?? image
+
+    let contrast = CIFilter.colorControls()
+    contrast.inputImage = exposed
+    contrast.contrast = Float(1 + parameters.contrast)
+
+    return contrast.outputImage ?? exposed
 }
