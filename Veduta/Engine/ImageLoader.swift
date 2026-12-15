@@ -37,6 +37,11 @@ private nonisolated func loadWithImageIO(from url: URL) throws -> CIImage {
         throw ImageLoaderError.cannotOpen
     }
     // 2. read the picture from it
+    // options contains a setting that forces ImageIO to load the actual
+    // image data (pixels on disk, basically) immediately, instead of doing
+    // it lazily when they are actually needed. This solves an access problem:
+    // this app is sandboxed and the only portion of code where the app is
+    // allowed to access data on disk is when the user selects the file.
     let options = [kCGImageSourceShouldCacheImmediately: true] as CFDictionary
     guard let picture = CGImageSourceCreateImageAtIndex(source, 0, options) else {
         throw ImageLoaderError.invalidImage

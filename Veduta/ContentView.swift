@@ -37,6 +37,8 @@ struct ContentView: View {
             VStack {
                 Text("Exposure")
                 Slider(value: $model.parameters.exposure, in: -3...3)
+                Text("Contrast")
+                Slider(value: $model.parameters.contrast, in: -1...1)
             }
         }
         .frame(minWidth: 600, minHeight: 400)
