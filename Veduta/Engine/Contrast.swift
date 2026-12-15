@@ -7,5 +7,4 @@ nonisolated func contrastValue(_ value: Double, amount: Double, pivot: Double = 
     let distance = value - pivot   // how far the value is from the centre
     // stretch the distance and put it back around the pivot
     return value + distance * amount
-    // x + (x - p) * a = x + ax -ap = x(a + 1) - p
 }
