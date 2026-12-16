@@ -39,6 +39,10 @@ struct ContentView: View {
                 Slider(value: $model.parameters.exposure, in: -3...3)
                 Text("Contrast")
                 Slider(value: $model.parameters.contrast, in: -1...1)
+                Text("Highlights")
+                Slider(value: $model.parameters.highlights, in: -1...0)
+                Text("Shadows")
+                Slider(value: $model.parameters.shadows, in: -1...1)
             }
         }
         .frame(minWidth: 600, minHeight: 400)
