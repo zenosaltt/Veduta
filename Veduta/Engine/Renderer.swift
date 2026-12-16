@@ -23,6 +23,12 @@ nonisolated func applyEdits(to image: CIImage, with parameters: EditParameters) 
     let contrast = CIFilter.colorControls()
     contrast.inputImage = exposed
     contrast.contrast = Float(1 + parameters.contrast)
+    let contrasted = contrast.outputImage ?? exposed
+    
+    let tones = CIFilter.highlightShadowAdjust()
+    tones.inputImage = contrasted
+    tones.shadowAmount = Float(parameters.shadows)
+    tones.highlightAmount = Float(1 + parameters.highlights)
 
-    return contrast.outputImage ?? exposed
+    return tones.outputImage ?? contrasted
 }
