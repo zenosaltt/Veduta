@@ -1,6 +1,6 @@
 ---
 name: chiudi
-description: Draft the PR and the next issue at the end of a session, then offer to push and open the PR.
+description: Draft the PR and the next issue at the end of a session, then offer to push, open the PR and create the issue.
 disable-model-invocation: true
 allowed-tools: Bash(git:*), Bash(gh:*)
 ---
@@ -22,13 +22,18 @@ If the branch is `main`, stop and say so in Italian: work must be on a branch.
 2. Suggest the next issue: a title, the milestone it belongs to (the first
    open milestone above that still has work left), and a description
    starting with "Next step". Use the milestones as roadmap hints.
-3. Ask in Italian: "Faccio push e apro la PR?" Then stop and wait.
+3. Ask in Italian: "Faccio push, apro la PR e creo la prossima issue?"
+   Then stop and wait.
 4. Only after a clear yes, and only if there are no uncommitted changes:
    - `git push -u origin <branch>`
    - `gh pr create --base main --title "<title>" --body-file -` with the
      agreed description on stdin
+   - `gh issue create --title "<title>" --milestone "<milestone title>" --body-file -`
+     with the agreed description on stdin
    - `gh pr checks --watch` (if it says no checks are reported yet, wait
-     15 seconds and try once more), then report the result in Italian.
+     30 seconds and try once more), then report in Italian the check
+     result, the PR link and the new issue link.
 
-Never merge, never create issues, never change files. The merge stays
+Never merge, never create other issues, never run other git commands,
+never change files. The merge stays
 Zeno's click on GitHub ("Create a merge commit").
